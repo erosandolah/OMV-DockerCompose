@@ -9,22 +9,7 @@ services:
   pihole:
     environment:
       # From the not git versioned global.env
-      - PIHOLE_UID=${APPUSER_UID}
-      - PIHOLE_GID=${APPUSER_GID}
-      - TZ=${MY_TZ}
       - FTLCONF_webserver_api_password=${PIHOLE_FTLCONF_webserver_api_password}
     cap_add:
       #  we need to be able to change ownership of log files and databases in case FTL is started as a different user than pihole
       - CHOWN
-    restart: unless-stopped
-    networks:
-      pihole:
-      eposz-local:
-        ipv4_address: 172.20.2.1
-
-networks:
-  pihole:
-    name: pihole # To avoid pihole_default
-    driver: bridge
-  eposz-local:
-    external: true

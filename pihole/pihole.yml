@@ -8,7 +8,7 @@
 services:
   pihole:
     container_name: pihole
-    hostname: pihole.eposz.local
+    #hostname: pihole.${MY_FQDN}
     image: pihole/pihole:latest
     ports:
       # DNS Ports
@@ -17,7 +17,7 @@ services:
       - "192.168.0.100:53:53/tcp"
       - "192.168.0.100:53:53/udp"
       # Default HTTP Port
-      - "8082:80/tcp"
+      #- "8082:80/tcp"
       # Default HTTPs Port. FTL will generate a self-signed certificate
       #- "443:443/tcp"
       # Uncomment the below if using Pi-hole as your DHCP Server
@@ -25,17 +25,20 @@ services:
       # Uncomment the line below if you are using Pi-hole as your NTP server
       #- "123:123/udp"
     environment:
+      - PIHOLE_UID=${APPUSER_UID}
+      - PIHOLE_GID=${APPUSER_GID}
       # Set the appropriate timezone for your location from
       # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones, e.g:
-      TZ: 'Europe/London'
+      - TZ=${MY_TZ}
       # Set a password to access the web interface. Not setting one will result in a random password being assigned
-      FTLCONF_webserver_api_password: 'correct horse battery staple'
+      - FTLCONF_webserver_api_password='<Your Password Here>'
       # If using Docker's default `bridge` network setting the dns listening mode should be set to 'ALL'
-      FTLCONF_dns_listeningMode: 'ALL'
+      - FTLCONF_dns_listeningMode=ALL
       # My extra config for resolving locally all *.${MY_FQDN} addresses to my internal IP (HAIRPIN-Nat issue w my router)
-      FTLCONF_misc_etc_dnsmasq_d: 'true'
+      - FTLCONF_misc_etc_dnsmasq_d=true
       # Setting the domain on which the web interface is allowed to be served
-      FTLCONF_webserver_domain: 'omv.eposz.local'
+      #FTLCONF_webserver_domain: 'omv.eposz.local'
+      - FTLCONF_webserver_domain=pihole.${MY_FQDN}
     # Volumes store your data between container upgrades
     volumes:
       # For persisting Pi-hole's databases and common configuration file
@@ -51,3 +54,14 @@ services:
       # Optional, if Pi-hole should get some more processing time
       #- SYS_NICE
     restart: unless-stopped
+    networks:
+      pihole:
+      eposz-local:
+        ipv4_address: 172.20.2.1
+
+networks:
+  pihole:
+    name: pihole # To avoid pihole_default
+    driver: bridge
+  eposz-local:
+    external: true

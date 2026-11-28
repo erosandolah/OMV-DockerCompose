@@ -7,13 +7,18 @@
 services:
   # Traefik reverse proxy (automatic TLS via Let's Encrypt)
   traefik:
-    image: traefik:v3.6
+    image: traefik:v3.7
     container_name: netbird-traefik
     restart: unless-stopped
     networks:
       netbird:
         ipv4_address: 172.30.0.10
+      eposz-local:
+        ipv4_address: 172.20.1.2
     command:
+      # Enable the Traefik dashboard (enable both the related "commands:" and the related "port:" section)
+      - "--api.insecure=true"  # Turn off insecure port 8080
+      - "--api.dashboard=true"  # Enable dashboard
       # Logging
       - "--log.level=INFO"
       - "--accesslog=true"
@@ -43,6 +48,8 @@ services:
     ports:
       - '443:443'
       - '80:80'
+      # Enable the Traefik dashboard (enable both the related "commands:" and the related "port:" section)
+      #- '192.168.0.100:8090:8080'
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ${DC_DOCKERDATA_NVME}/netbird/traefik/letsencrypt:/letsencrypt
@@ -59,7 +66,7 @@ services:
     container_name: netbird-dashboard
     restart: unless-stopped
     networks: 
-      - netbird
+      netbird:
     extra_hosts:
       - "${MY_FQDN}:host-gateway"
     #  - "authentik.${MY_FQDN}:host-gateway"
@@ -110,7 +117,7 @@ services:
       - "${MY_FQDN}:host-gateway"
     #  - "authentik.${MY_FQDN}:host-gateway"
     networks:
-      - netbird
+      netbird:
     ports:
       - '3478:3478/udp'
     volumes:
@@ -151,7 +158,9 @@ services:
     - 51820:51820/udp
     restart: unless-stopped
     networks:
-      - netbird
+      netbird:
+      #eposz-local:
+      #  ipv4_address: 172.20.1.1
     depends_on:
       netbird-server:
         condition: service_started

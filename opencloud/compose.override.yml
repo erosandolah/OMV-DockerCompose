@@ -16,7 +16,6 @@ services:
 services:
   opencloud:
     container_name: opencloud-server
-    #hostname: opencloud.eposz.local
     hostname: opencloud-server
     environment:
       # From the not git versioned global.env
@@ -32,7 +31,6 @@ services:
         condition: service_healthy
   euro-office:
     container_name: opencloud-euro-office
-    #hostname: euro-office.eposz.local
     hostname: opencloud-euro-office
     environment:
       # From the not git versioned global.env
@@ -44,15 +42,19 @@ services:
       - "opencloud.eposz.freeddns.org:192.168.0.100"
   yjs:
     container_name: opencloud-yjs
-    #hostname: opencloud-yjs.eposz.local
     hostname: opencloud-yjs
     environment:
       # From the not git versioned global.env
       - TZ=${MY_TZ}
   ldap-server:
     container_name: opencloud-ldap-server
-    #hostname: opencloud-ldap.eposz.local
     hostname: opencloud-ldap-server
+    environment:
+      # From the not git versioned global.env
+      - TZ=${MY_TZ}
+  thumbnails:
+    container_name: opencloud-thumbnails
+    hostname: opencloud-thumbnails
     environment:
       # From the not git versioned global.env
       - TZ=${MY_TZ}
@@ -61,6 +63,10 @@ networks:
   opencloud-net:
     name: opencloud
     driver: bridge
+  thumbnails-net:
+    name: opencloud-thumbnails
+    driver: bridge
+    internal: true
   eposz-local:
     external: true
 #---

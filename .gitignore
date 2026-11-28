@@ -3,10 +3,6 @@ global.env
 #netbird
 netbird/netbird-server-config.yaml
 
-#netbird-client
-netbird-client/netbird-client
+#netbird-eposz
+netbird-eposz/data
 
-#docmost
-docmost/db_data
-docmost/docmost_data
-docmost/redis_data
