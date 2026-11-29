@@ -7,6 +7,9 @@
 
 services:
   traefik:
+    user: "${APPUSER_UID}:${APPUSER_GID}"
+    group_add:
+      - "${DOCKER_GID}"
     environment:
       # From the not git versioned global.env
       - TZ=${MY_TZ}
@@ -15,10 +18,12 @@ services:
       # From the not git versioned global.env
       - TZ=${MY_TZ}
   netbird-server:
+    user: "${APPUSER_UID}:${APPUSER_GID}"
     environment:
       # From the not git versioned global.env
       - TZ=${MY_TZ}
   proxy:
+    user: "${APPUSER_UID}:${APPUSER_GID}"
     environment:
       # From the not git versioned global.env
       - TZ=${MY_TZ}

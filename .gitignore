@@ -6,3 +6,5 @@ netbird/netbird-server-config.yaml
 #netbird-eposz
 netbird-eposz/data
 
+#debian-sandbox
+debian-sandbox/sandbox

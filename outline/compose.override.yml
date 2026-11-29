@@ -4,9 +4,9 @@
 # outline
 # 
 
-
 services:
   outline:
+    user: "${APPUSER_UID}:${APPUSER_GID}"
     restart: unless-stopped
     environment:
       # From the not git versioned global.env
@@ -23,6 +23,7 @@ services:
     networks:
       outline:
   postgres:
+    user: "${APPUSER_UID}:${APPUSER_GID}"
     restart: unless-stopped
     environment:
       # From the not git versioned global.env

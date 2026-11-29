@@ -12,7 +12,7 @@ services:
     stdin_open: true
     tty: true
     command: sleep infinity
-    working_dir: /debian-sandbox
+    working_dir: /sandbox
     restart: unless-stopped
     volumes:
-      - ${DC_DOCKERDATA_NVME}/debian-sandbox:/debian-sandbox
+      - ./sandbox:/sandbox
