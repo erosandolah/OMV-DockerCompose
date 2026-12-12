@@ -4,11 +4,13 @@
 # octo-compose
 # 
 
+
 services:
   octo:
     user: "${APPUSER_UID}:${APPUSER_GID}"
     environment:
       TZ: ${MY_TZ}
+    ports: !reset []
     networks:
       octo-compose:
       eposz-local:
@@ -34,7 +36,7 @@ services:
       octo-compose:
   navidrome-starter:
     user: "${APPUSER_UID}:${APPUSER_GID}"
-    #ports: !reset []
+    ports: !reset []
     environment:
       TZ: ${MY_TZ}
       ND_ENABLETRANSCODINGCONFIG: "true"
