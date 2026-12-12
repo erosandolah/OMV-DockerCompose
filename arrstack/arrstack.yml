@@ -123,44 +123,44 @@ services:
       eposz-local:
         ipv4_address: 172.20.6.5
 
-  lidarr:
-    image: lscr.io/linuxserver/lidarr:latest
-    container_name: lidarr
-    environment:
-      - PUID=${APPUSER_UID}
-      - PGID=${APPUSER_GID}
-      - TZ=${MY_TZ}
-    volumes:
-      - ${DC_DOCKERDATA_SAMSUNG}/arrstack/config/lidarr:/config
-      - ${DC_DOCKERDATA_SAMSUNG}/arrstack/downloads:/downloads
-      - ${DC_DOCKERDATA_RAID}/arrstack/music:/raid-music
-    #ports:
-    #  - 8686:8686
-    restart: unless-stopped
-    networks:
-      arrstack:
-      eposz-local:
-        ipv4_address: 172.20.6.6
-
-  subtearium:
-    container_name: subtearium
-    image: hvlife/subtearium:latest
-    user: "${APPUSER_UID}:${APPUSER_GID}"
-    environment:
-      - PUID=${APPUSER_UID}
-      - PGID=${APPUSER_GID}
-      - TZ=${MY_TZ}
-    #ports:
-    #  - 2137:2137/tcp
-    volumes:
-      - ${DC_DOCKERDATA_SAMSUNG}/arrstack/config/subtearium:/app/data:rw  # App config
-      - ${DC_DOCKERDATA_SAMSUNG}/arrstack/downloads/media/music/:/music/downloads
-      - ${DC_DOCKERDATA_RAID}/arrstack/music:/music/raid
-    restart: unless-stopped
-    networks:
-      arrstack:
-      eposz-local:
-        ipv4_address: 172.20.6.7
+#  lidarr:
+#    image: lscr.io/linuxserver/lidarr:latest
+#    container_name: lidarr
+#    environment:
+#      - PUID=${APPUSER_UID}
+#      - PGID=${APPUSER_GID}
+#      - TZ=${MY_TZ}
+#    volumes:
+#      - ${DC_DOCKERDATA_SAMSUNG}/arrstack/config/lidarr:/config
+#      - ${DC_DOCKERDATA_SAMSUNG}/arrstack/downloads:/downloads
+#      - ${DC_DOCKERDATA_RAID}/arrstack/music:/raid-music
+#    #ports:
+#    #  - 8686:8686
+#    restart: unless-stopped
+#    networks:
+#      arrstack:
+#      eposz-local:
+#        ipv4_address: 172.20.6.6
+#
+#  subtearium:
+#    container_name: subtearium
+#    image: hvlife/subtearium:latest
+#    user: "${APPUSER_UID}:${APPUSER_GID}"
+#    environment:
+#      - PUID=${APPUSER_UID}
+#      - PGID=${APPUSER_GID}
+#      - TZ=${MY_TZ}
+#    #ports:
+#    #  - 2137:2137/tcp
+#    volumes:
+#      - ${DC_DOCKERDATA_SAMSUNG}/arrstack/config/subtearium:/app/data:rw  # App config
+#      - ${DC_DOCKERDATA_SAMSUNG}/arrstack/downloads/media/music/:/music/downloads
+#      - ${DC_DOCKERDATA_RAID}/arrstack/music:/music/raid
+#    restart: unless-stopped
+#    networks:
+#      arrstack:
+#      eposz-local:
+#        ipv4_address: 172.20.6.7
 
   whisparr-v3:
     container_name: whisparr-v3
@@ -216,9 +216,5 @@ networks:
   arrstack:
     name: arrstack # To avoid arrstack_default
     driver: bridge
-#    ipam:
-#      config:
-#        - subnet: 172.31.0.0/24
-#          gateway: 172.31.0.1
   eposz-local:
     external: true
