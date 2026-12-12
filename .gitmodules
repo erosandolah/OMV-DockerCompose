@@ -2,3 +2,7 @@
     path = opencloud-compose
     url = https://github.com/opencloud-eu/opencloud-compose.git
     ignore = untracked
+[submodule "octo-compose"]
+    path = octo-compose
+    url = https://github.com/winters27/octo.git
+    ignore = untracked

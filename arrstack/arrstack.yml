@@ -81,6 +81,7 @@ services:
       #- LANG=en_US
     tmpfs:
       - /tmp:size=256M,mode=1777
+      - /config:size=64M,mode=1777
     #ports:
     #  - 8191:8191
     restart: unless-stopped

@@ -4,7 +4,6 @@
 # opencloud-compose
 # 
 
-
 ---
 # custom/authentik-roles.yml
 services:
@@ -58,6 +57,11 @@ services:
     environment:
       # From the not git versioned global.env
       - TZ=${MY_TZ}
+    tmpfs:
+      # Docker compose replaces tmpfs lists or merges them depending on version, so I add /tmp again to be sure
+      - /tmp:size=256m
+      - /etc/opencloud:size=1m,ro
+      - /var/lib/opencloud:size=1m,ro
 
 networks:
   opencloud-net:
